@@ -1,40 +1,64 @@
 // Task 1: Declare The Task Array and The Interval ID
-// TODO: Begin by declaring an array to hold your one-time tasks (`oneTimeTasks`) and variables for any interval IDs you'll need for continuous tasks (`monitoringTaskId`).
+
+let oneTimeTasks = []; //empty arry to hold on time tasks.
+let monitoringTaskId; //variables for continuous tasks.
 
 // Task 2: Add One-Time Task Function
-function addOneTimeTask (func, delay)
-{
-	// TODO: Write a function named `addOneTimeTask` that accepts a function (`func`) and a delay (`delay`) as parameters. This function should add an object containing both parameters into the `oneTimeTasks` array.
+function addOneTimeTask(func, delay) {
+	let oneTimeTask = { function: func, delay: delay }; //declare oneTimeTask as a function and it's delay.
+	oneTimeTasks.push({ func, delay }); //push the task to the array.
 }
 
 // Task 3: Run One-Time Tasks Function
-function runOneTimeTasks ()
-{
-	// TODO: Create a function named `runOneTimeTasks` that iterates over the `oneTimeTasks` array and uses `setTimeout` to schedule each task according to its delay.
+function runOneTimeTasks() {
+	oneTimeTasks.forEach(oneTimeTask => { //iterates over the oneTimeTask
+		setTimeout(oneTimeTask.func, oneTimeTask.delay); //schedules each task accord to its delay
+	});
 }
 
 // Task 4: Start Monitoring Function
-function startMonitoring ()
-{
-	// TODO: Write a function named `startMonitoring` that uses `setInterval` to simulate continuous monitoring. This function should print a message every few seconds and store the interval ID in `monitoringTaskId`.
+function startMonitoring() {
+	monitoringTaskId = setInterval(() => {
+
+		console.log("System Check in progress"); //Log system check in progress message.
+
+		const oxygenStatus = Math.random() * 100; //mock oxygen status
+		const powerStatus = Math.random() > .5 ? "Online" : "Offline"; //mock power status
+		const commStatus = Math.random() > .5 ? "Enabled" : "Disabled"; //mock comms status
+
+		console.log(`Oxygen Status: ${oxygenStatus.toFixed(2)}% | Power Status: ${powerStatus} | Comm Status: ${commStatus}`);
+
+	}, 2000
+	);
 }
 
 // Task 5: Stop Monitoring Function
-function stopMonitoring ()
-{
-	// TODO: Implement a function named `stopMonitoring` that stops the continuous monitoring by using `clearInterval` on `monitoringTaskId`.
+function stopMonitoring() {
+	clearInterval(monitoringTaskId); //stop monitoring the system
 }
 
 // Task 6: Start Countdown Function
-function startCountdown (duration)
-{
-	// TODO: Create a function named `startCountdown` that takes a duration parameter. Use `setInterval` to decrease the countdown every second and print the remaining time. Use `clearInterval` to stop the countdown when it reaches zero, printing a "Liftoff!" message.
+function startCountdown(duration) {
+	let timer = duration; //declare a varierable for the duration of the countdown
+	console.log(`Countdown Started: ${timer} seconds until liftoff!`); //log that the counterdown had started
+	let countdownID = setInterval(() => { //set countdownID as the interval.
+		timer--; //reduce time by 1 second each interval
+		console.log(`T-Minus: ${timer} seconds`); //log the remainder
+		if (timer <= 0) { //end countdown once timer hit zero
+			console.log("We have liftoff"); //log liftoff message
+			clearInterval(countdownID); //clear countdown interval timer
+		}
+	}, 1000
+	);
 }
 
 // Task 7: Schedule Pre-Launch Activities and Launch
-function scheduleMission ()
-{
-	// TODO: Use the functions you've created to schedule the pre-launch system check, start and stop monitoring, and execute the countdown. Make sure to adjust the delays appropriately to simulate a real mission timeline.
-}
+function scheduleMission() {
 
+	addOneTimeTask(startMonitoring, 2000); //add monintoring system task
+	addOneTimeTask(() => { stopMonitoring(); console.log("System Check Completed!") }, 8000); //add system check completion task
+	addOneTimeTask(() => startCountdown(10), 10000); //add starting countdown tasks
+
+	runOneTimeTasks(); //runs all the tasks
+}
 scheduleMission(); // Starts the mission.
